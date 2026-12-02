@@ -2073,23 +2073,6 @@ window.executeFuzzySearch = function() {
   });
 };
 
-// 手機版滑動監聽：滑動超過 1 個產品高度時自動收合左側選單
-window.addEventListener('scroll', () => {
-  if (window.innerWidth <= 768) {
-    const wrapper = document.getElementById('sidebar-wrapper');
-    // 當頁面垂直滾動距離超過 160px (約滑過 1 個商品卡片)
-    if (window.scrollY > 160) {
-      if (wrapper && !wrapper.classList.contains('collapsed')) {
-        wrapper.classList.add('collapsed');
-        const icon = document.getElementById('sidebar-toggle-icon');
-        const text = document.getElementById('sidebar-toggle-text');
-        if (icon) icon.innerText = '▶';
-        if (text) text.innerText = '';
-      }
-    }
-  }
-}, { passive: true });
-
 // ================= 特定商品分類密碼防護設定 (動態生成終極防呆版) =================
 const PROTECTED_CATEGORY_CONFIG = {
   targetCategory: '中港澳通路',  // ⚠️ 需與 HTML 及 Sheet 分頁名稱一模一樣
@@ -2175,22 +2158,22 @@ window.verifyCategoryPassword = function() {
   }
 };
 
-// 4. 實際執行分類切換
+// 4. 實際執行分類切換 (手機版分類置中與回頂部體驗)
 window.executeCategorySwitch = function(btnElement, categoryName) {
   document.querySelectorAll('.sidebar-btn').forEach(btn => btn.classList.remove('active'));
-  if (btnElement) btnElement.classList.add('active');
+  if (btnElement) {
+    btnElement.classList.add('active');
+    // 手機版：自動將選中的分類滑動至橫向列中央
+    if (window.innerWidth <= 768 && typeof btnElement.scrollIntoView === 'function') {
+      btnElement.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }
 
   window.loadCategory(categoryName);
 
+  // 手機版切換分類後平滑捲動回頁面頂部
   if (window.innerWidth <= 768) {
-    const wrapper = document.getElementById('sidebar-wrapper');
-    if (wrapper && !wrapper.classList.contains('collapsed')) {
-      wrapper.classList.add('collapsed');
-      const icon = document.getElementById('sidebar-toggle-icon');
-      const text = document.getElementById('sidebar-toggle-text');
-      if (icon) icon.innerText = '▶';
-      if (text) text.innerText = '';
-    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 };
 

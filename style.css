@@ -697,3 +697,339 @@ body {
   color: rgb(239, 68, 68);
   border: 1px solid rgb(239, 68, 68);
 }
+
+/* ==========================================================================
+   手機版購物介面專屬優化 (Mobile-First UX Override, <= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* 1. 全域防橫向溢出與盒模型校正 */
+  html, body {
+    max-width: 100vw;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  /* 防止 iOS Safari 點擊輸入框/下拉選單時強制放大頁面 */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+
+  /* 2. 主視圖與頂部 Header 重排 */
+  #app-view {
+    flex-direction: column;
+    width: 100%;
+    min-height: 100dvh;
+    padding-bottom: 84px; /* 預留空間避免最底列商品被固定採購車遮擋 */
+  }
+
+  .header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .header-brand {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+
+  .header-brand h2 {
+    font-size: 1.05rem !important;
+    margin: 0 !important;
+    width: 100%;
+  }
+
+  .header-brand .user-info {
+    font-size: 0.8rem !important;
+    word-break: break-all;
+  }
+
+  /* 修正匯率區塊與 Tooltip 避免撐破右邊界 */
+  .header-brand > div {
+    margin-left: 0 !important;
+    font-size: 0.8rem !important;
+    padding: 3px 10px !important;
+  }
+
+  .rate-tooltip .tooltip-text {
+    left: auto !important;
+    right: -10px !important;
+    transform: none !important;
+    width: 210px !important;
+    max-width: 80vw !important;
+  }
+
+  .rate-tooltip .tooltip-text::after {
+    left: auto !important;
+    right: 12px !important;
+    margin-left: 0 !important;
+  }
+
+  /* 導覽按鈕改為橫向滑動列，單手滑動不換行擠壓 */
+  .header-nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px !important;
+    padding-bottom: 4px;
+    width: 100% !important;
+    scrollbar-width: none;
+  }
+  .header-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .header-nav .nav-btn {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    padding: 7px 12px !important;
+    font-size: 0.82rem !important;
+    border-radius: 6px !important;
+  }
+
+  /* 3. 主體佈局：改為垂直堆疊 (頂部搜尋+分類滑動列 / 下方雙欄商品) */
+  .layout-body {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* 覆寫原本的左側收合側邊欄，轉為頂部吸頂工具列 */
+  #sidebar-wrapper,
+  #sidebar-wrapper.collapsed {
+    position: sticky !important;
+    top: 0;
+    z-index: 900;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    background: #ffffff !important;
+    border-right: none !important;
+    border-bottom: 1px solid #e9ecef !important;
+    padding: 8px 10px !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  /* 手機版隱藏「收合分類」切換條，分類永遠可直接滑動點選 */
+  .sidebar-toggle-bar {
+    display: none !important;
+  }
+
+  /* 搜尋觸發條改為滿版圓角膠囊 */
+  .search-trigger-box {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    border-radius: 20px !important;
+    background: #f1f3f5 !important;
+  }
+
+  .search-trigger-box .search-trigger-text {
+    display: inline !important;
+    font-size: 0.9rem !important;
+    color: #6c757d;
+  }
+
+  /* 12 大分類改為橫向滑動膠囊列 (取代垂直長清單) */
+  #category-sidebar,
+  #sidebar-wrapper.collapsed #category-sidebar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px !important;
+    padding: 2px 0 4px 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    scrollbar-width: none;
+  }
+  #category-sidebar::-webkit-scrollbar {
+    display: none;
+  }
+
+  #category-sidebar .sidebar-btn {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    white-space: nowrap !important;
+    padding: 6px 12px !important;
+    margin: 0 !important;
+    font-size: 0.85rem !important;
+    border-radius: 16px !important;
+    text-align: center !important;
+  }
+
+  /* 4. 商品網格：強制 2 欄等寬對齊，禁止撐破寬度 */
+  #product-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    padding: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .product-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 8px !important;
+  }
+
+  .product-card img {
+    width: 100% !important;
+    aspect-ratio: 1 / 1;
+    height: auto !important;
+    object-fit: cover !important;
+  }
+
+  .product-card .info {
+    padding: 8px !important;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
+  }
+
+  .product-card .title,
+  .product-card h4 {
+    font-size: 0.88rem !important;
+    line-height: 1.35 !important;
+    margin: 0 0 6px 0 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+  }
+
+  .product-card .price {
+    font-size: 0.98rem !important;
+    margin: 0 !important;
+  }
+
+  /* 卡片內標籤緊湊化，避免佔過多垂直高度 */
+  .product-card .badges {
+    padding: 6px 8px 0 8px !important;
+    gap: 4px !important;
+  }
+
+  .product-card .badges > button {
+    font-size: 0.68rem !important;
+    padding: 1px 5px !important;
+    line-height: 1.15 !important;
+  }
+
+  /* 5. 底部採購車固定列 (拇指易觸及) */
+  .cart-bar {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 950 !important;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom)) 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.12) !important;
+  }
+
+  .cart-bar > div:first-child {
+    font-size: 0.88rem !important;
+    text-align: center;
+  }
+
+  .cart-bar > div:last-child {
+    display: flex !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+
+  .cart-bar button {
+    flex: 1 !important;
+    padding: 10px 8px !important;
+    font-size: 0.92rem !important;
+    min-height: 40px;
+  }
+
+  /* 6. 商品詳情彈窗：改為垂直單欄、內部滾動 */
+  #product-modal .modal-content,
+  #cart-modal .modal-content {
+    width: 94vw !important;
+    max-width: 94vw !important;
+    max-height: 88dvh !important;
+    overflow-y: auto !important;
+    padding: 16px !important;
+    border-radius: 12px !important;
+    margin: auto !important;
+  }
+
+  #product-modal .modal-body {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  #product-modal .modal-body > div {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  #modal-img {
+    width: 100% !important;
+    max-height: 260px !important;
+    object-fit: contain !important;
+    background: #f8f9fa;
+    border-radius: 8px;
+  }
+
+  #modal-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #modal-specs .spec-btn {
+    padding: 8px 12px !important;
+    font-size: 0.88rem !important;
+    min-height: 36px;
+  }
+
+  /* 7. 其他頁面 (結帳/訂單/運費試算/物流標準) 滿版適配 */
+  #checkout-view,
+  #orders-view,
+  #admin-view,
+  #shipping-calc-view,
+  #shipping-rates-view {
+    width: 96% !important;
+    max-width: 100% !important;
+    margin: 10px auto 24px auto !important;
+    padding: 14px !important;
+  }
+}
