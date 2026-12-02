@@ -2222,9 +2222,9 @@ window.updateCNYRate = function() {
   if (!displayEl) return;
 
   // 💡 請在這裡手動輸入最新的 CNY 匯率
-  const currentRate = 4.945; // <--- 修改此數值即可更新全站匯率
+  const currentRate = 5.008; // <--- 修改此數值即可更新全站匯率
   
-  const BASE_RATE = 4.9;    // 基準價 (無須變動)
+  const BASE_RATE = 4.95;    // 基準價 (無須變動)
 
   if (currentRate && !isNaN(currentRate)) {
     displayEl.innerText = currentRate.toFixed(2); // 顯示為小數點後兩位
